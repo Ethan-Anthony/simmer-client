@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+/* The simmer palatte */
+@theme {
+  --color-butter: #fcedb0; /* page background */
+  --color-butter-light: #fef5ce; /* content boxes (.card) */
+  --color-cream: #fffdf6;
+  --color-ink: #826431; /* a hair darker than #866734 so it passes contrast on both yellows */
+  --color-tomato: #b3261e;
+  --color-tomato-dark: #8c1d16;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Site wide defaults */
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-butter text-ink font-sans;
+  }
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Links: red, maroon on hover. Excludes header links */
+@layer base {
+  a {
+    color: var(--color-tomato);
+  }
+  a:hover {
+    color: var(--color-tomato-dark);
+  }
+  header a,
+  header a:hover {
+    color: inherit;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+  textarea,
+  select {
+    background-color: var(--color-cream);
+  }
+  input[type="radio"],
+  input[type="checkbox"] {
+    accent-color: var(--color-tomato);
+  }
+}
+
+/* Button styles: class="btn" or class="btn btn-primary" */
+@layer components {
+  .btn {
+    @apply rounded border border-ink bg-cream px-3 py-1 text-ink hover:bg-butter disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-tomato bg-tomato text-cream hover:border-tomato-dark hover:bg-tomato-dark hover:text-cream;
+  }
+  /* A lighter box for content (home sections, cuisine sidebar): class="card" */
+  .card {
+    @apply rounded-lg border border-ink/20 bg-butter-light p-4;
+  }
 }
